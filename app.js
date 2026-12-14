@@ -7,10 +7,6 @@ function fit(){
  const style=getComputedStyle(document.body),px=k=>parseFloat(style.getPropertyValue('--'+k))||0
  const width=document.documentElement.clientWidth-px('left')-px('right')
  const height=Math.min(innerHeight,document.documentElement.clientHeight,visualViewport?.height||innerHeight)-px('top')-px('bottom')
- const backdrop=page===0?'#000000':'#ffffff'
- document.documentElement.style.background=backdrop
- document.body.style.background=backdrop
- document.querySelector('meta[name="theme-color"]').content=backdrop
  if(page===0){
   const vw=document.documentElement.clientWidth,vh=height+px('top')+px('bottom')
   const scale=Math.min(vw/393,vh/635),full=vh/scale
@@ -47,11 +43,12 @@ function fit(){
  app.style.top=(px('top')+height/2)+'px'
  function pos(y){return y+gaps.reduce((sum,[a,len,w])=>sum+Math.min(1,Math.max(0,(y-a)/len))*w*ratio,0)}
  positionY=pos
- app.style.background=page>=16&&page<=19?"black":paper
+ app.style.background='#ffffff'
  const pieces=document.createDocumentFragment()
  function slice(a,b){
   if(b<=a)return
   let el=part('div',0,pos(a),393,b-a,'slice',pieces)
+  if(page>=16&&page<=19&&a===82)el.style.filter='invert(1)'
   el.style.backgroundImage='url("img/'+page+'.webp?v=hd3")'
   el.style.backgroundPosition='0 -'+a+'px'
  }
