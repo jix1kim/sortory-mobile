@@ -7,6 +7,33 @@ function fit(){
  const style=getComputedStyle(document.body),px=k=>parseFloat(style.getPropertyValue('--'+k))||0
  const width=document.documentElement.clientWidth-px('left')-px('right')
  const height=Math.min(innerHeight,document.documentElement.clientHeight,visualViewport?.height||innerHeight)-px('top')-px('bottom')
+ if(page===0){
+  const vw=document.documentElement.clientWidth,vh=height+px('top')+px('bottom')
+  const scale=Math.min(vw/393,vh/635),full=vh/scale
+  const top=Math.max(12,px('top')/scale+5),bottom=Math.max(9,px('bottom')/scale+4)
+  const bands=[[0,80,top],[166,185,5],[271,290,5],[376,395,5],[481,500,5],[587,625,8],[696,719,6],[836,852,bottom]]
+  const budget=bands.reduce((v,[a,b,min])=>v+b-a-min,0)
+  const factor=Math.min(1,(852-full)/budget),natural=852-budget*factor
+  let last=0,y=0,parts=[]
+  function add(end,h){parts.push([last,end,y,h]);last=end;y+=h}
+  for(const [a,b,min] of bands){if(a>last)add(a,a-last);add(b,b-a-(b-a-min)*factor)}
+  function point(t){let [a,b,start,h]=parts.find(([a,b])=>a<=t&&b>=t);return (start+h*(t-a)/(b-a))*full/natural}
+  Object.assign(app.style,{height:full+'px',left:vw/2+'px',top:vh/2+'px',background:'#782920'})
+  app.style.setProperty('--scale',scale)
+  document.body.style.background='center / cover url("img/0.webp?v=hd3")'
+  let canvas=document.createElement('canvas');canvas.width=1179;canvas.height=Math.round(full*3)
+  canvas.style.cssText='width:393px;height:'+full+'px;left:0;top:0'
+  baseArt.style.height=full+'px';baseArt.replaceChildren(canvas)
+  const art=new Image()
+  art.onload=()=>{let ctx=canvas.getContext('2d');for(let [a,b,start,h] of parts){
+   let y0=Math.round(start*canvas.height/natural),y1=Math.round((start+h)*canvas.height/natural)
+   ctx.drawImage(art,0,3*a,1179,3*(b-a),0,y0,1179,y1-y0)
+  }}
+  art.src='img/0.webp?v=hd3'
+  const button=app.querySelector('button');button.style.top=point(500)+'px';button.style.height=(point(584)-point(500))+'px'
+  return
+ }
+ document.body.style.background=paper
  const gaps=spaces[page],budget=gaps.reduce((sum,g)=>sum+g[2],0)
  const delta=Math.max(-budget,Math.min(105,393*height/width-852))
  const ratio=budget?delta/budget:0,full=852+budget*ratio
