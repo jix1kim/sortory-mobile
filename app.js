@@ -18,7 +18,7 @@ function fit(){
   function add(end,h){parts.push([last,end,y,h]);last=end;y+=h}
   for(const [a,b,min] of bands){if(a>last)add(a,a-last);add(b,b-a-(b-a-min)*factor)}
   function point(t){let [a,b,start,h]=parts.find(([a,b])=>a<=t&&b>=t);return (start+h*(t-a)/(b-a))*full/natural}
-  Object.assign(app.style,{height:full+'px',left:vw/2+'px',top:vh/2+'px',background:'#000000'})
+  Object.assign(app.style,{height:full+'px',left:vw/2+'px',top:vh/2+'px',background:'#ffffff'})
   app.style.setProperty('--scale',scale)
   let canvas=document.createElement('canvas');canvas.width=1179;canvas.height=Math.round(full*3)
   canvas.style.cssText='width:393px;height:'+full+'px;left:0;top:0'
