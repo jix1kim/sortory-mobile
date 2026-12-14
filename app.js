@@ -1,13 +1,55 @@
 const app=document.querySelector('#app'),paper='#fffefd'
 let page=0,trail=[],stage=0,previous=0,friend=0,reason='',timers=[]
-function fit(){app.style.setProperty('--scale',Math.min(document.documentElement.clientWidth/393,document.documentElement.clientHeight/852))}
-addEventListener('resize',fit);fit()
+const spaces=[[],[[0,410,400],[446,406,396]],[[0,223,213],[392,63,52],[517,171,160],[698,42,31],[792,60,50]],[[0,217,207],[376,79,68],[517,28,17],[561,127,116],[698,42,31],[792,60,50]],[[0,141,131],[203,89,78],[352,52,41],[476,66,55],[599,89,78],[698,42,31],[792,60,50]],[[0,75,65],[114,30,19],[731,37,26],[824,28,18]],[[0,75,65],[114,54,43],[194,22,11],[232,24,13],[292,23,12],[414,18,7],[644,112,101],[808,44,34]],[[0,160,150],[355,36,25],[453,38,27],[532,162,151],[773,21,10],[808,44,34]],[[0,84,74],[105,48,37],[169,43,32],[629,94,83],[799,53,43]],[[0,84,74],[105,146,135],[578,143,132],[804,48,38]],[[0,84,74],[105,102,91],[233,96,85],[495,110,99],[654,102,91],[808,44,34]],[[0,84,74],[105,53,42],[174,35,24],[626,95,84],[804,48,38]],[[0,84,74],[105,34,23],[168,20,9],[285,19,8],[700,56,45],[808,44,34]],[[0,84,74],[105,45,34],[535,43,32],[634,122,111],[808,44,34]],[[0,84,74],[105,45,34],[535,43,32],[634,122,111],[808,44,34]],[[0,82,72],[114,31,20],[182,26,15],[222,23,12],[482,20,9],[739,29,18],[824,28,18]],[[0,82,72],[102,156,145],[594,258,248]],[[0,82,72],[102,156,145],[594,258,248]],[[0,82,72],[102,217,206],[533,319,309]],[[0,82,72],[102,217,206],[533,319,309]],[[0,82,72],[114,31,20],[182,25,14],[303,31,20],[354,24,13],[744,24,13],[824,28,18]],[[0,82,72],[114,31,20],[182,25,14],[303,31,20],[354,24,13],[744,24,13],[824,28,18]],[[0,82,72],[114,31,20],[182,25,14],[303,31,20],[354,24,13],[536,21,10],[571,117,106],[744,24,13],[824,28,18]],[[0,84,74],[104,45,34],[197,27,16],[280,21,10],[314,52,41],[382,19,8],[414,61,50],[491,225,214],[798,54,44]],[[0,84,74],[104,44,33],[220,42,31],[344,52,41],[412,20,9],[476,34,23],[526,20,9],[590,42,31],[684,72,61],[808,44,34]],[[0,84,74],[104,40,29],[236,50,39],[350,55,44],[423,30,19],[466,28,17],[542,22,11],[577,29,18],[654,42,31],[709,47,36],[808,44,34]],[[0,84,74],[104,43,32],[239,38,27],[291,45,34],[495,27,16],[562,35,24],[637,35,24],[712,44,33],[808,44,34]],[[0,84,74],[104,49,38],[200,46,35],[302,20,9],[378,20,9],[454,20,9],[530,20,9],[606,150,139],[808,44,34]],[[0,82,72],[114,33,22],[184,21,10],[265,19,8],[294,18,7],[410,18,7],[497,19,8],[526,18,7],[613,19,8],[642,18,7],[661,35,24],[748,20,9],[824,28,18]],[[0,84,74],[105,48,37],[167,38,27],[226,19,8],[258,25,14],[319,21,10],[536,34,23],[616,31,20],[660,41,30],[743,25,14],[824,28,18]],[[0,84,74],[105,44,33],[323,36,25],[431,30,19],[533,29,18],[748,20,9],[824,28,18]],[[0,85,75],[105,43,32],[204,46,35],[302,38,27],[356,34,23],[464,34,23],[572,34,23],[680,88,77],[824,28,18]],[[0,84,74],[105,48,37],[169,42,31],[278,41,30],[386,39,28],[441,39,28],[497,22,11],[520,28,17],[565,22,11],[588,28,17],[630,60,49],[742,26,15],[824,28,18]],[[0,84,74],[105,40,29],[456,55,44],[527,44,33],[667,50,39],[799,53,43]],[[0,84,74],[105,58,47],[189,22,11],[225,41,30],[490,44,33],[548,33,22],[617,139,128],[808,44,34]],[[0,75,65],[114,31,20],[182,22,11],[364,38,27],[674,25,14],[824,28,18]],[[0,84,74],[105,45,34],[495,25,14],[583,21,10],[721,31,20],[804,48,38]],[[0,84,74],[105,44,33],[163,45,34],[321,37,26],[430,32,21],[534,32,21],[693,47,36],[792,60,50]],[[0,84,74],[105,47,36],[189,35,24],[349,18,7],[492,18,7],[635,217,207]],[[0,75,65],[114,31,20],[182,22,11],[360,35,24],[415,44,33],[475,23,12],[499,18,7],[533,23,12],[557,18,7],[591,23,12],[615,18,7],[649,23,12],[673,19,8],[744,24,13],[824,28,18]],[[0,84,74],[105,43,32],[162,32,21],[297,46,35],[415,44,33],[475,19,8],[581,51,40],[668,72,61],[792,60,50]],[[0,84,74],[105,40,29],[215,26,15],[717,23,12],[792,60,50]],[[0,85,75],[105,51,40],[450,34,23],[675,53,42],[780,72,62]],[[0,75,65],[114,31,20],[252,36,25],[392,32,21],[460,68,57],[544,23,12],[568,36,25],[620,23,12],[644,36,25],[696,23,12],[720,48,37],[824,28,18]],[[0,84,74],[104,42,31],[301,58,47],[373,62,51],[507,52,41],[631,125,114],[808,44,34]],[[0,84,74],[104,47,36],[279,34,23],[350,21,10],[391,32,21],[463,21,10],[485,20,9],[545,21,10],[567,20,9],[627,21,10],[649,20,9],[709,21,10],[731,25,14],[808,44,34]],[[0,84,74],[104,40,29],[178,45,34],[243,21,10],[354,20,9],[464,20,9],[574,52,41],[642,21,10],[695,61,50],[808,44,34]],[[0,84,74],[104,51,40],[169,36,25],[233,20,9],[297,20,9],[318,43,32],[375,42,31],[433,23,12],[457,43,32],[514,42,31],[572,23,12],[596,18,7],[630,23,12],[654,18,7],[688,23,12],[712,18,7],[746,23,12],[770,82,72]],[[0,84,74],[105,48,37],[169,43,32],[629,94,83],[799,53,43]],[[0,84,74],[105,48,37],[169,43,32],[629,94,83],[799,53,43]],[[0,84,74],[105,53,42],[174,35,24],[626,95,84],[804,48,38]],[[0,84,74],[105,53,42],[174,35,24],[626,95,84],[804,48,38]]]
+let positionY=y=>y,baseArt
+function fit(){
+ if(!baseArt)return
+ const style=getComputedStyle(document.body),px=k=>parseFloat(style.getPropertyValue('--'+k))||0
+ const width=document.documentElement.clientWidth-px('left')-px('right')
+ const height=Math.min(innerHeight,document.documentElement.clientHeight,visualViewport?.height||innerHeight)-px('top')-px('bottom')
+ const gaps=spaces[page],budget=gaps.reduce((sum,g)=>sum+g[2],0)
+ const delta=Math.max(-budget,Math.min(105,393*height/width-852))
+ const ratio=budget?delta/budget:0,full=852+budget*ratio
+ const scale=Math.min(width/393,height/full)
+ app.style.height=full+'px'
+ app.style.setProperty('--scale',scale)
+ app.style.left=(px('left')+width/2)+'px'
+ app.style.top=(px('top')+height/2)+'px'
+ function pos(y){return y+gaps.reduce((sum,[a,len,w])=>sum+Math.min(1,Math.max(0,(y-a)/len))*w*ratio,0)}
+ positionY=pos
+ app.style.background=page>=16&&page<=19?"black":paper
+ const pieces=document.createDocumentFragment()
+ function slice(a,b){
+  if(b<=a)return
+  let el=part('div',0,pos(a),393,b-a,'slice',pieces)
+  el.style.backgroundImage='url("img/'+page+'.webp?v=hd3")'
+  el.style.backgroundPosition='0 -'+a+'px'
+ }
+ let prev=0
+ for(let [start,len] of gaps){slice(prev,start);prev=start+len}
+ slice(prev,852)
+ baseArt.replaceChildren(pieces);baseArt.style.height=full+'px'
+ for(let e of app.children){
+  if(e===baseArt)continue
+  let top=e.dataset.top??parseFloat(e.style.top),h=e.dataset.h??parseFloat(e.style.height)
+  e.dataset.top=top;e.dataset.h=h
+  top=Number(top);h=Number(h)
+  if((e.getAttribute('aria-label')||'').startsWith('상단 탭')){
+   e.style.top='0px';e.style.height=Math.max(10,pos(52))+'px'
+  }else{
+   e.style.top=pos(top)+'px'
+   e.style.height=Math.max(1,pos(top+h)-pos(top))+'px'
+  }
+ }
+}
+addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit)
+
 function part(tag,x,y,w,h,cls='',parent=app){
  const e=document.createElement(tag);e.className=cls
  Object.assign(e.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'})
  parent.append(e);return e
 }
-function img(key,x,y,w,h,parent=app){let e=part('img',x,y,w,h,'',parent);e.src='img/'+key+'.webp';e.alt='';return e}
+function img(key,x,y,w,h,parent=app){let e=part('img',x,y,w,h,'',parent);e.src='img/'+key+'.webp?v=hd3';e.alt='';return e}
 function text(t,x,y,w,h,cls='paper center'){let el=part('div',x,y,w,h,cls);el.textContent=t;return el}
 function later(ms,fn){timers.push(setTimeout(fn,ms))}
 function go(next,replace=false){
@@ -50,9 +92,9 @@ function home(){
  let face=img('a'+[3,4,5][stage],0,0,93,64,s),tap=0,stop=0
  let tips=[['책상 한 칸만 비워볼까?','쓰레기부터 같이 줍자!','컵부터 싱크대로 가져갈까?','바닥에 있는 옷부터 갤까?','딱 세 개만 제자리에 놓자!'],['비슷한 물건끼리 모아볼까?','자주 쓰는 건 가까이 두자!','책은 한곳에 모아볼까?','남은 물건도 집을 찾아주자!','책상 위를 살짝 닦아볼까?'],['다 쓴 건 바로 제자리에!','오늘도 1분만 정리할까?','자기 전에 책상만 비워볼까?','깨끗해졌어! 같이 지켜보자!','나가기 전에 한 번 둘러볼까?']]
  let walk
- s.onclick=()=>{bubble.textContent=tips[stage][tap++%5];bubble.hidden=false;bubble.style.display='grid';face.src='img/a'+(tap%2?[6,5,4]:[3,4,5])[stage]+'.webp';walk?.pause();let n=tap;stop=Date.now()+3200;later(3200,()=>{if(tap===n){bubble.style.display='none';walk?.play()}})}
+ s.onclick=()=>{bubble.textContent=tips[stage][tap++%5];bubble.hidden=false;bubble.style.display='grid';face.src='img/a'+(tap%2?[6,5,4]:[3,4,5])[stage]+'.webp?v=hd3';walk?.pause();let n=tap;stop=Date.now()+3200;later(3200,()=>{if(tap===n){bubble.style.display='none';walk?.play()}})}
  function enter(){if(stop>Date.now()){later(stop-Date.now()+10,enter);return}
- bubble.style.display='none';Object.assign(room.style,{left:'4px',top:'169px',width:'385px',height:'385px'})
+ bubble.style.display='none';room.dataset.top=169;room.dataset.h=385;Object.assign(room.style,{left:'4px',top:positionY(169)+'px',width:'385px',height:'385px'})
  walk=s.animate([{transform:'translate(0,0)'},{transform:'translate(-28px,-19px) scale(.91)',offset:.25},{transform:'translate(-96px,214px) scale(.66)'}],{duration:1760,easing:'ease-in-out',fill:'forwards'})
  walk.onfinish=()=>{if(!s.isConnected)return;let steps=[[0,0,0],[.14,0,0],[.22,-60,25],[.37,-60,25],[.38,-60,13],[.395,-60,25],[.49,-60,25],[.56,-18,42],[.72,-18,42],[.81,33,16],[.93,33,16],[1,0,0]]
  walk=s.animate(steps.map(([offset,x,y])=>({offset,transform:'translate('+(-96+x)+'px,'+(214+y)+'px) scale(.66)',easing:'ease-in-out'})),{duration:21850,iterations:Infinity})}}
@@ -61,7 +103,7 @@ function home(){
 function render(){
  timers.forEach(clearTimeout);timers=[];app.replaceChildren();let i=page
  app.dataset.page=i;let [title,buttons]=screens[i];document.title='Sortory · '+title
- let base=img(i,0,0,393,852);base.alt=title
+ baseArt=part('div',0,0,393,852);baseArt.setAttribute('role','img');baseArt.setAttribute('aria-label',title)
  if(i===5)home()
  if(i===9||i===33)timer(i===33)
  if(i===11)compare()
@@ -80,7 +122,8 @@ function render(){
  if(i===31&&d===42)friend=name.includes('차곡')?1:name.includes('포근')?2:0
  if(d===-2){if(i===12)d=previous===stage?14:13;else{previous=stage;stage=Math.min(2,stage+1);d=12}}
  go(d,i===48||i===49||i===1)}}
- for(let d of new Set(buttons.map(b=>b[5])))if(d>=0)new Image().src='img/'+d+'.webp'
+ fit()
+ for(let d of new Set(buttons.map(b=>b[5])))if(d>=0)new Image().src='img/'+d+'.webp?v=hd3'
 }
 addEventListener('keydown',e=>{if(e.key==='Escape')go(0);if(e.key==='Backspace'&&trail.length)go(-1)})
 render()
