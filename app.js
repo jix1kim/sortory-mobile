@@ -7,6 +7,10 @@ function fit(){
  const style=getComputedStyle(document.body),px=k=>parseFloat(style.getPropertyValue('--'+k))||0
  const width=document.documentElement.clientWidth-px('left')-px('right')
  const height=Math.min(innerHeight,document.documentElement.clientHeight,visualViewport?.height||innerHeight)-px('top')-px('bottom')
+ const backdrop=page===0?'#000000':'#ffffff'
+ document.documentElement.style.background=backdrop
+ document.body.style.background=backdrop
+ document.querySelector('meta[name="theme-color"]').content=backdrop
  if(page===0){
   const vw=document.documentElement.clientWidth,vh=height+px('top')+px('bottom')
   const scale=Math.min(vw/393,vh/635),full=vh/scale
@@ -18,9 +22,8 @@ function fit(){
   function add(end,h){parts.push([last,end,y,h]);last=end;y+=h}
   for(const [a,b,min] of bands){if(a>last)add(a,a-last);add(b,b-a-(b-a-min)*factor)}
   function point(t){let [a,b,start,h]=parts.find(([a,b])=>a<=t&&b>=t);return (start+h*(t-a)/(b-a))*full/natural}
-  Object.assign(app.style,{height:full+'px',left:vw/2+'px',top:vh/2+'px',background:'#782920'})
+  Object.assign(app.style,{height:full+'px',left:vw/2+'px',top:vh/2+'px',background:'#000000'})
   app.style.setProperty('--scale',scale)
-  document.body.style.background='center / cover url("img/0.webp?v=hd3")'
   let canvas=document.createElement('canvas');canvas.width=1179;canvas.height=Math.round(full*3)
   canvas.style.cssText='width:393px;height:'+full+'px;left:0;top:0'
   baseArt.style.height=full+'px';baseArt.replaceChildren(canvas)
@@ -33,7 +36,7 @@ function fit(){
   const button=app.querySelector('button');button.style.top=point(500)+'px';button.style.height=(point(584)-point(500))+'px'
   return
  }
- document.body.style.background=paper
+
  const gaps=spaces[page],budget=gaps.reduce((sum,g)=>sum+g[2],0)
  const delta=Math.max(-budget,Math.min(105,393*height/width-852))
  const ratio=budget?delta/budget:0,full=852+budget*ratio
